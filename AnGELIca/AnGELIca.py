@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 '''
-A script to estimate ages for FGK stars based on empirical relations between Li abundance, age, [Fe/H], and effective temperature from Rathsam et al. (2026?).
+A script to estimate ages for FGK stars based on empirical relations between Li abundance, age, [Fe/H], and effective temperature from Rathsam et al. (in prep.).
 '''
 
 import pandas as pd
@@ -65,17 +65,17 @@ def age_predict(
 
     # Create a new DataFrame with predictions
     result_df = x_input.copy()
-    result_df['age'] = age_pred
+    result_df['age_AnGELIca'] = age_pred
 
     # Checking that the parameters are within the bounds of the training data:
     in_bounds = pd.Series(True, index=result_df.index)
     for param, (lo, hi) in BOUNDS.items():
         in_bounds &= (result_df[param] >= lo) & (result_df[param] <= hi)
 
-    result_df.loc[~in_bounds, 'age'] = np.nan # Set age to NaN for out-of-bounds parameters
+    result_df.loc[~in_bounds, 'age_AnGELIca'] = np.nan # Set age to NaN for out-of-bounds parameters
 
     if errors:
-        model_err = 0.482 # standard deviation of the model residuals
+        model_err = 0.548 # standard deviation of the model residuals
 
         # Check if all required error columns are present in the DataFrame. If not, set them to 0.0
         error_cols = ['e_teff', 'e_[Fe/H]', 'e_logg', 'e_Li']
